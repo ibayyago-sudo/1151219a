@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="terracotta">
+<title>太魯閣語第6課至第10課：部落勇士進階試煉</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Terracotta Style Tokens */
+  --background: #f9f3eb;
+  --surface-container-low: #f3e9dc;
+  --surface-container: #ede0d0;
+  --surface-container-high: #e4d4c0;
+  --surface-card: #fcf8f2;
+
+  /* Ink */
+  --on-surface: #261b15;
+  --on-surface-variant: #57483f;
+
+  /* Borders */
+  --outline: #9e8a78;
+  --outline-variant: #dfd0be;
+  --border-featured: #c98a6b;
+  --border-secondary-btn: #c4b29e;
+  --border-emerald: #b5d6c9;
+
+  /* Accents */
+  --primary: #b84a24;
+  --primary-hover: #9d3c1b;
+  --on-primary: #ffffff;
+  --primary-container: #f7ebe0;
+  --on-primary-container: #7d2e12;
+  --secondary: #8f6524;
+  --secondary-container: #f4e8d1;
+  --tertiary: #1d6356;
+  --tertiary-container: #e1efe9;
+  --on-tertiary-container: #13473d;
+  --error: #b82929;
+  --error-container: #fbe8e8;
+  --on-error-container: #801919;
+  --on-error: #ffffff;
+
+  /* Data & Semantic */
+  --data-1: #b84a24;
+  --data-2: #1d6356;
+  --data-3: #b5893e;
+  --data-4: #8c3838;
+  --data-context: #a39384;
+  --positive: #1d6356;
+  --warning: #8f6524;
+  --focus: #b84a24;
+
+  /* Swatch tokens for lesson colors (mapped safely inside :root) */
+  --swatch-black: #261b15;
+  --swatch-brown: #8a5436;
+  --swatch-white: #fcf8f2;
+  --swatch-red: #b84a24;
+
+  /* Fonts */
+  --font-headline: 'Noto Serif TC', 'Cormorant Garamond', serif;
+  --font-latin-display: 'Cormorant Garamond', 'Noto Serif TC', serif;
+  --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'JetBrains Mono', 'Plus Jakarta Sans', 'Noto Sans TC', monospace;
+
+  /* Shape */
+  --rounded: 0.375rem;
+  --rounded-lg: 0.75rem;
+  --rounded-arch: 28px 28px 6px 6px;
+  --rounded-full: 9999px;
+
+  /* Effects */
+  --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.05);
+  --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.09);
+  --focus-shadow: 0 0 0 3px rgb(184 74 36 / 0.25);
+  --warm-hairline: 1px solid var(--outline-variant);
+  --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+  /* Type Scale (Focused Tool) */
+  --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.03125rem);
+  --label-size: 0.75rem;
+
+  /* Spacing Scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.62;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Accessibility focus ring */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Truku Dowriq Woven Accent Bar */
+.woven-top-strip {
+  height: 10px;
+  width: 100%;
+  background-color: var(--primary);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--primary) 0 18px,
+    var(--background) 18px 22px,
+    var(--on-surface) 22px 34px,
+    var(--background) 34px 38px,
+    var(--tertiary) 38px 50px,
+    var(--background) 50px 54px
+  );
+  border-bottom: var(--warm-hairline);
+}
+
+.page-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+  display: grid;
+  gap: var(--space-lg);
+}
+.page-shell * { min-width: 0; }
+
+/* Hero & Top Status Bar */
+.hero-header {
+  display: grid;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+}
+
+.hero-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.kicker-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.kicker-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0;
+}
+
+.badge-emerald {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border: 1px solid var(--border-emerald);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+
+.utility-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.title-block {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.main-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--on-surface);
+}
+
+.main-title em {
+  font-style: italic;
+  font-family: var(--font-latin-display);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.hero-lede {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--on-surface-variant);
+}
+
+/* Brass Diamond Ornamental Rule */
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block: var(--space-xs);
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--brass-gradient);
+}
+
+/* Top Metric Arch Row (Tool State Summary Up Front) */
+.metrics-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.arch-card {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-arch);
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+  text-align: center;
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: var(--space-xs);
+  align-content: center;
+}
+
+.arch-card.is-featured {
+  background: var(--primary-container);
+  border-color: var(--border-featured);
+}
+
+.arch-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+
+.arch-value {
+  font-family: var(--font-latin-display);
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.arch-note {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--tertiary);
+}
+
+/* Interactive Trial Map Section */
+.map-panel {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.panel-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  color: var(--on-surface);
+  line-height: 1.25;
+}
+
+.map-route-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+
+.stage-node-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-sm);
+  min-height: 44px;
+  border-radius: var(--rounded-arch);
+  border: var(--warm-hairline);
+  background: var(--surface-card);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.stage-node-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--soft-shadow-raised);
+}
+
+.stage-node-btn.is-active {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  box-shadow: var(--focus-shadow);
+}
+
+.stage-node-btn.is-cleared {
+  background: var(--tertiary-container);
+  border-color: var(--border-emerald);
+}
+
+.stage-node-btn.is-cleared.is-active {
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+
+.stage-node-btn:disabled {
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.stage-num-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.stage-node-btn.is-active .stage-num-pill {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.stage-node-btn.is-cleared .stage-num-pill {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+
+.stage-node-lesson {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.stage-node-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.stage-node-status {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+
+.stage-node-btn.is-cleared .stage-node-status {
+  color: var(--on-tertiary-container);
+}
+
+.stage-node-btn.is-active .stage-node-status {
+  color: var(--on-primary-container);
+}
+
+/* Inline Reset Confirmation & Utility Buttons */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.btn-pill:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  box-shadow: var(--soft-shadow);
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  color: var(--on-surface);
+  border-color: var(--border-secondary-btn);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container-low);
+}
+
+.btn-emerald {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+.btn-emerald:hover:not(:disabled) {
+  box-shadow: var(--soft-shadow);
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger-outline:hover:not(:disabled) {
+  background: var(--error-container);
+}
+
+.inline-confirm-box {
+  background: var(--error-container);
+  border: 1px solid var(--error);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.inline-confirm-text {
+  margin: 0;
+  color: var(--on-error-container);
+  font-weight: 600;
+}
+
+/* Main Workspace Two-Column Grid */
+.arena-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.challenge-card {
+  background: var(--surface-card);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: var(--space-lg);
+  container-type: inline-size;
+}
+
+.stage-banner {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border-left: 4px solid var(--primary);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.stage-banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.stage-lesson-badge {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.step-counter-pill {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-tertiary-container);
+  background: var(--tertiary-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+}
+
+.stage-heading {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.stage-desc {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 0.9375rem;
+}
+
+/* Interactive Scene Canvas (SVG Container) */
+.scene-canvas {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.scene-svg-frame {
+  width: 100%;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  overflow: hidden;
+}
+
+.scene-svg-frame svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+}
+
+/* Dialogue Quote Strip */
+.dialogue-strip {
+  background: var(--primary-container);
+  border: 1px solid var(--border-featured);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.dialogue-truku {
+  font-family: var(--font-latin-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.dialogue-zh {
+  font-size: 0.9375rem;
+  color: var(--on-primary-container);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Question Prompt & Interactive Controls */
+.question-block {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.question-prompt {
+  margin: 0;
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.question-subnote {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+/* Stage-specific interactive grids */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-md);
+  text-align: left;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.option-btn:hover:not(:disabled) {
+  background: var(--surface-container);
+  box-shadow: var(--soft-shadow);
+}
+
+.option-btn.is-selected {
+  background: var(--primary-container);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.option-btn.is-correct {
+  background: var(--tertiary-container);
+  box-shadow: 0 0 0 2px var(--tertiary);
+  color: var(--on-tertiary-container);
+}
+
+.option-btn.is-wrong {
+  background: var(--error-container);
+  box-shadow: 0 0 0 2px var(--error);
+  color: var(--on-error-container);
+}
+
+.option-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-high);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.option-main {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+
+.option-truku {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.option-zh {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+/* Interactive Classroom Hotspots (Stage 2) & Procedure Steps (Stage 3) & Desk Builder (Stage 5) */
+.interactive-pad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.hotspot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--border-secondary-btn);
+  background: var(--surface-card);
+  color: var(--on-surface);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.hotspot-btn:hover:not(:disabled) {
+  background: var(--surface-container);
+}
+.hotspot-btn.is-active {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  box-shadow: 0 0 0 2px var(--tertiary);
+}
+
+/* Procedure tracker for Stage 3 */
+.procedure-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.proc-step {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+
+.proc-step.is-current {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  color: var(--on-primary-container);
+}
+
+.proc-step.is-done {
+  background: var(--tertiary-container);
+  border-color: var(--border-emerald);
+  color: var(--on-tertiary-container);
+}
+
+/* Stage 5 Desk Counters */
+.desk-counter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.counter-control {
+  background: var(--surface-card);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.counter-label {
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--outline);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.counter-btns {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.step-adj-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--rounded);
+  border: 1px solid var(--border-secondary-btn);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+.step-adj-btn:hover:not(:disabled) {
+  background: var(--surface-container);
+}
+
+.counter-readout {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two-Layer Hints Panel */
+.hint-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--warm-hairline);
+}
+
+.hint-box {
+  background: var(--secondary-container);
+  border-left: 4px solid var(--secondary);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.hint-tier-title {
+  margin: 0;
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--secondary);
+  font-family: var(--font-label);
+}
+
+.hint-body {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+}
+
+/* Feedback Banner */
+.feedback-banner {
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  animation: fadeSlideIn var(--dur-short) var(--ease-out);
+}
+
+.feedback-banner.is-success {
+  background: var(--tertiary-container);
+  border: 1px solid var(--border-emerald);
+  color: var(--on-tertiary-container);
+}
+
+.feedback-banner.is-error {
+  background: var(--error-container);
+  border: 1px solid var(--error);
+  color: var(--on-error-container);
+}
+
+.feedback-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.feedback-detail {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.feedback-grammar {
+  background: var(--surface-card);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--on-surface);
+  border: var(--warm-hairline);
+  font-size: 0.875rem;
+}
+
+.action-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Right Sidebar: Badges & Cultural/Phonetic Notes */
+.sidebar-stack {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.sidebar-card {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.badge-slot {
+  background: var(--surface-card);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-arch);
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: center;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.badge-slot.is-locked {
+  background: var(--surface-container);
+  opacity: 0.65;
+}
+
+.badge-slot.is-unlocked {
+  background: var(--primary-container);
+  border-color: var(--border-featured);
+  box-shadow: var(--soft-shadow);
+}
+
+.badge-emblem {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-name {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--on-surface);
+}
+
+.badge-lesson {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+
+/* Phonetic & Grammar Insight Card */
+.insight-list {
+  margin: 0;
+  padding-left: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.insight-list strong {
+  color: var(--on-surface);
+}
+
+/* Expandable Vocabulary Reference Table */
+.vocab-drawer {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.vocab-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.filter-chip {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--border-secondary-btn);
+  background: var(--surface-card);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-chip.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.vocab-table-wrap {
+  overflow-x: auto;
+}
+
+.vocab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.vocab-table th {
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--label-size);
+  font-weight: 700;
+  border-bottom: 2px solid var(--outline-variant);
+}
+
+.vocab-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--warm-hairline);
+  vertical-align: top;
+}
+
+.vocab-word-cell {
+  font-family: var(--font-latin-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Completion Banner */
+.victory-banner {
+  background: var(--primary-container);
+  border: 2px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.source-footer {
+  border-top: var(--warm-hairline);
+  padding-top: var(--space-md);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Animations */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@container (max-width: 460px) {
+  .procedure-stepper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Responsive Breakpoints */
+@media (max-width: 900px) {
+  .arena-layout {
+    grid-template-columns: 1fr;
+  }
+  .map-route-wrap {
+    grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-md);
+  }
+  .map-panel, .challenge-card, .sidebar-card, .vocab-drawer {
+    padding: var(--space-md);
+  }
+  .utility-actions {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="woven-top-strip" aria-hidden="true"></div>
+
+<div class="page-shell">
+  <header class="hero-header">
+    <div class="hero-top-row">
+      <div class="kicker-row">
+        <span class="kicker-tag">Kari Truku ‧ 第一階進階試煉</span>
+        <span class="badge-emerald" id="save-status-pill" aria-live="polite">進度已同步儲存</span>
+      </div>
+      <div class="utility-actions">
+        <button type="button" class="btn-pill btn-secondary" id="sound-toggle-btn" onclick="toggleSound()" aria-pressed="true">
+          提示音效：開啟
+        </button>
+        <button type="button" class="btn-pill btn-secondary" id="vocab-toggle-btn" onclick="toggleVocabDrawer()" aria-expanded="false" aria-controls="vocab-drawer-section">
+          詞彙速查手冊
+        </button>
+        <button type="button" class="btn-pill btn-danger-outline" id="reset-trigger-btn" onclick="requestReset()">
+          重置試煉進度
+        </button>
+      </div>
+    </div>
+
+    <div id="reset-confirm-panel" class="inline-confirm-box" hidden role="alertdialog" aria-labelledby="reset-confirm-msg">
+      <p id="reset-confirm-msg" class="inline-confirm-text">
+        確定要清除所有關卡進度、作答紀錄與五枚勇士徽章嗎？此動作無法復原。
+      </p>
+      <div class="utility-actions">
+        <button type="button" class="btn-pill btn-secondary" onclick="cancelReset()">取消保留</button>
+        <button type="button" class="btn-pill btn-primary" onclick="confirmReset()">確認重置</button>
+      </div>
+    </div>
+
+    <div class="title-block">
+      <h1 class="main-title">太魯閣語第6課至第10課：部落勇士<em>進階試煉</em></h1>
+      <p class="hero-lede">
+        依循《太魯閣語教師手冊第一階》第 6 至 10 課設計五道互動關卡，從寵物毛色、教室方位、物品輕重對比、家族職業判讀到數量與所有權大挑戰，逐關解鎖地圖並蒐集五枚太魯閣紋織徽章。
+      </p>
+    </div>
+
+    <div class="ornament-rule" aria-hidden="true">◆ DOWRIQ ‧ 試煉總覽 ◆</div>
+  </header>
+
+  <!-- Summary Metrics Up Front -->
+  <section class="metrics-arch-grid" aria-label="學習進度摘要">
+    <div class="arch-card is-featured">
+      <span class="arch-label">目前試煉進度</span>
+      <span class="arch-value" id="metric-progress">0 / 5</span>
+      <span class="arch-note" id="metric-progress-note">準備啟程第 6 課</span>
+    </div>
+    <div class="arch-card">
+      <span class="arch-label">已獲得勇士徽章</span>
+      <span class="arch-value" id="metric-badges">0 / 5</span>
+      <span class="arch-note">每關通關即刻頒發</span>
+    </div>
+    <div class="arch-card">
+      <span class="arch-label">累計答題正確數</span>
+      <span class="arch-value" id="metric-correct">0</span>
+      <span class="arch-note" id="metric-hints-note">已使用提示：0 次</span>
+    </div>
+    <div class="arch-card">
+      <span class="arch-label">鍵盤快速操作</span>
+      <span class="arch-value" style="font-size: 1.25rem;">1–4 ‧ H</span>
+      <span class="arch-note">數字鍵選答 ‧ H 開啟提示</span>
+    </div>
+  </section>
+
+  <!-- 5-Stage Map Unlock Route -->
+  <section class="map-panel" aria-label="五關試煉路線圖">
+    <div class="panel-header-row">
+      <h2 class="section-title">部落試煉地圖（依序解鎖第 6 至 10 課）</h2>
+      <span class="kicker-tag" id="map-unlock-summary">已解鎖 1 / 5 關</span>
+    </div>
+    <div class="map-route-wrap" id="stage-map-grid" role="tablist" aria-label="試煉關卡選擇"></div>
+  </section>
+
+  <!-- Victory Banner (shown when all 5 stages cleared) -->
+  <section id="victory-banner" class="victory-banner" hidden aria-live="polite">
+    <h2 class="section-title">Mhuway su balay！五關試煉全數通過！</h2>
+    <p style="margin:0;">
+      你已精通第 6 至 10 課的核心詞彙與句型——從寵物與顏色、教室方位、物品輕重對比、家族職業到數量所有權，集齊了五枚部落勇士徽章！隨時可點擊上方地圖任一關卡複習挑戰。
+    </p>
+  </section>
+
+  <!-- Main Interactive Arena & Badge Sidebar -->
+  <main class="arena-layout">
+    <section class="challenge-card" id="challenge-arena" aria-live="polite">
+      <!-- Dynamic stage content rendered here -->
+    </section>
+
+    <aside class="sidebar-stack" aria-label="勇士徽章與語法筆記">
+      <section class="sidebar-card">
+        <div class="panel-header-row">
+          <h2 class="section-title" style="font-size: var(--subhead-size);">部落勇士徽章櫃</h2>
+          <span class="kicker-tag" id="badge-count-tag">0 / 5</span>
+        </div>
+        <div class="badges-grid" id="badges-grid"></div>
+      </section>
+
+      <section class="sidebar-card">
+        <h2 class="section-title" style="font-size: var(--subhead-size);">本關語法與發音提點</h2>
+        <ul class="insight-list" id="stage-grammar-notes"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Expandable Vocabulary Quick Reference -->
+  <section id="vocab-drawer-section" class="vocab-drawer" hidden aria-label="第6至10課詞彙速查手冊">
+    <div class="panel-header-row">
+      <h2 class="section-title">第 6 至 10 課核心詞彙速查</h2>
+      <button type="button" class="btn-pill btn-secondary" onclick="toggleVocabDrawer()">收合手冊</button>
+    </div>
+    <div class="vocab-filter-row" id="vocab-filter-row" role="group" aria-label="依課別篩選詞彙"></div>
+    <div class="vocab-table-wrap">
+      <table class="vocab-table">
+        <thead>
+          <tr>
+            <th scope="col">課別</th>
+            <th scope="col">太魯閣語詞彙</th>
+            <th scope="col">中文詞義</th>
+            <th scope="col">教師手冊用法與附註</th>
+          </tr>
+        </thead>
+        <tbody id="vocab-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="source-footer">
+    <span>教材依據：《太魯閣語教師手冊第一階》（原住民族委員會，政大原民中心電子書城）第 6 至 10 課</span>
+    <span>無障礙支援：支援鍵盤 Tab / 方向鍵、數字鍵 1–4 作答、H 鍵提示與 44px 觸控目標</span>
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ---------------------------------------------------------------------------
+// 1. Grounded Curriculum Data (Strictly from 教師手冊第1冊.pdf Lessons 6–10)
+// ---------------------------------------------------------------------------
+
+const VOCAB_BANK = [
+  { lesson: 6, word: `huling`, zh: `狗`, note: `名詞。課文：Huling mu.（我的狗。）` },
+  { lesson: 6, word: `ngiyaw`, zh: `貓`, note: `名詞。句型練習：Ngiyaw mu.（我的貓。）` },
+  { lesson: 6, word: `mqalux`, zh: `黑色`, note: `顏色詞。課文：Mqalux hug?（黑色的嗎？）` },
+  { lesson: 6, word: `mdamay`, zh: `棕色`, note: `顏色詞。課文：Uxay o, mdamay.（不是，棕色的。）` },
+  { lesson: 6, word: `bhgay`, zh: `白色`, note: `顏色詞。句型練習：Uxay o, bhgay.（不是，白色的。）` },
+  { lesson: 6, word: `kiyig`, zh: `旁邊`, note: `名詞。課文：Manu ka gaga kiyig su hug?（在你旁邊是什麼？）` },
+  { lesson: 6, word: `manu`, zh: `什麼`, note: `疑問代名詞。如：Manu ka nii?（這是什麼？）` },
+  { lesson: 6, word: `mu`, zh: `我的`, note: `人稱代名詞「我 (yaku)」的所有格，置於名詞後。` },
+
+  { lesson: 7, word: `ppatas`, zh: `筆`, note: `名詞。課文：Gaga inu ka ppatas su hug?（你的筆在哪裡？）` },
+  { lesson: 7, word: `patas`, zh: `書本`, note: `名詞。第7課圖卡生字，第10課亦指書本。` },
+  { lesson: 7, word: `srus`, zh: `橡皮擦`, note: `名詞。第7課圖卡生字與第8課補充會話（學習詞表亦記作 ssrus）。` },
+  { lesson: 7, word: `hini`, zh: `這裡`, note: `指示詞。課文：Nii hini.（在這裡。）` },
+  { lesson: 7, word: `nii`, zh: `在這裡；正在`, note: `近處存在或進行中。如：Nii hini ka mtgsa.（老師在這裡。）` },
+  { lesson: 7, word: `gaga`, zh: `在那裡；正在`, note: `遠處位置或進行中。課文：Gaga ka ppatas mu.（我的筆在那裡。）` },
+  { lesson: 7, word: `inu`, zh: `哪裡`, note: `疑問詞。課文：Gaga inu ka mtgsa hug?（請問老師在哪裡？）` },
+  { lesson: 7, word: `brah / bukuy`, zh: `前面 / 後面`, note: `方位詞。句型練習：Nii brah mu.（在我前面。）/ Gaga bukuy.（在後面。）` },
+
+  { lesson: 8, word: `tluan`, zh: `桌子（tluan matas 書桌）`, note: `名詞。強調書桌加寫字 matas，餐桌為 tluan uqan nhapuy。` },
+  { lesson: 8, word: `tleengan`, zh: `椅子`, note: `名詞。補充會話：Tleengan mu ka nii.（這是我的椅子。）` },
+  { lesson: 8, word: `shjil`, zh: `重`, note: `形容詞。課文：Shjil bi ka tluan matas gaga hug?（那張桌子很重嗎？）` },
+  { lesson: 8, word: `lhkah`, zh: `輕`, note: `形容詞，與 shjil 相反。補充會話：Aji o, lhkah bi.（不是，很輕。）` },
+  { lesson: 8, word: `kiya`, zh: `是的（肯定回答）`, note: `表示直接肯定事實；不同於應允請求用的 iq。` },
+  { lesson: 8, word: `aji`, zh: `不是`, note: `否定詞，與 uxay 同義通用。如：Aji o, shjil bi.` },
+
+  { lesson: 9, word: `bubu`, zh: `媽媽`, note: `名詞。課文：Bubu mu ka gaga.（那是我媽媽。）` },
+  { lesson: 9, word: `seejiq`, zh: `人`, note: `發音重點：字詞中有「ee」時，第二個 e 須讀成頓音。` },
+  { lesson: 9, word: `qpahun`, zh: `工作`, note: `名詞（動詞 qmpah 之後綴詞）。課文：Manu qpahun na ka hiya?` },
+  { lesson: 9, word: `mqlahang mnarux`, zh: `護士（照顧病人者）`, note: `關聯詞：mnarux 為「病」，合起來指照顧病人的護士。` },
+  { lesson: 9, word: `tama / payi / swayi`, zh: `爸爸 / 奶奶 / 弟妹`, note: `親屬稱謂。補充會話：qmpah dxgal（農夫）、mtabug（牧師）。` },
+
+  { lesson: 10, word: `kingal`, zh: `一`, note: `數詞。課文：Embanah ka kingal.（一本是紅色的。）` },
+  { lesson: 10, word: `dha`, zh: `二`, note: `數詞。課文：mqalux ka dha.（兩本是黑色的。）` },
+  { lesson: 10, word: `tru`, zh: `三`, note: `數詞。課文：Tru patas ka gaga babaw tluan matas.（桌上有三本書。）` },
+  { lesson: 10, word: `embanah`, zh: `紅色`, note: `顏色詞。課文標題：Patas embanah（紅色的書）。` },
+  { lesson: 10, word: `nmtgsa`, zh: `老師的`, note: `所有格名詞（n- + mtgsa）。課文：Nmtgsa ka patas embanah.` },
+  { lesson: 10, word: `nnima`, zh: `誰的`, note: `疑問所有格。課文：Nnima ka patas embanah hug?（紅色的書是誰的？）` },
+  { lesson: 10, word: `niqan / babaw`, zh: `有 / 上面`, note: `存在動詞 niqan 與方位名詞 babaw（babaw tluan matas 桌面上）。` }
+];
+
+const BADGES = [
+  { id: `badge-6`, stage: 0, lesson: `第6課`, name: `守護獵犬徽章`, sub: `Huling Balay`, desc: `精通寵物與黑棕白毛色辨識` },
+  { id: `badge-7`, stage: 1, lesson: `第7課`, name: `尋寶眼力徽章`, sub: `Dowriq Mtgsa`, desc: `掌握教室遠近方位與文具詞彙` },
+  { id: `badge-8`, stage: 2, lesson: `第8課`, name: `天平匠師徽章`, sub: `Shjil ni Lhkah`, desc: `完成物品屬性對比與肯定否定判讀` },
+  { id: `badge-9`, stage: 3, lesson: `第9課`, name: `部落職人徽章`, sub: `Qpahun Truku`, desc: `熟練親屬稱謂與部落職業對話` },
+  { id: `badge-10`, stage: 4, lesson: `第10課`, name: `虹橋勇士徽章`, sub: `Hakaw Utux`, desc: `通過數量、顏色與所有權終極考驗` }
+];
+
+const STAGES = [
+  {
+    id: 0,
+    lesson: `第 6 課`,
+    title: `情境辨識關：我的寵物與顏色`,
+    trukuTitle: `Huling mu`,
+    desc: `根據部落庭院對話與情境圖示，辨識狗（huling）、貓（ngiyaw）與黑色（mqalux）、棕色（mdamay）、白色（bhgay）。`,
+    grammarNotes: [
+      `<strong>所有格後置：</strong>太魯閣語「我的」<code>mu</code> 放在名詞後面，例如 <code>huling mu</code>（我的狗）、<code>ngiyaw mu</code>（我的貓）。`,
+      `<strong>顏色修飾與問答：</strong>詢問旁邊是什麼用 <code>Manu ka gaga kiyig su hug?</code>；否定回答常用 <code>Uxay o, ...</code>（不是，……）。`,
+      `<strong>三種核心毛色：</strong><code>mqalux</code>（黑色）、<code>mdamay</code>（棕色）、<code>bhgay</code>（白色）。`
+    ],
+    questions: [
+      {
+        sceneType: `pet-brown-dog`,
+        speaker: `Akang: Manu ka gaga kiyig su hug? ／ Mqalux hug?`,
+        speakerZh: `Akang：請問在你的旁邊是什麼？ ／ 黑色的嗎？`,
+        prompt: `看著庭院裡 Basaw 身旁的動物，選出他最符合《教師手冊》課文的回答：`,
+        options: [
+          { truku: `Huling mu. Uxay o, mdamay.`, zh: `我的狗。不是，棕色的。`, correct: true, wrongReason: `` },
+          { truku: `Huling mu. Kiya o, mqalux.`, zh: `我的狗。是的，黑色的。`, correct: false, wrongReason: `圖中的狗毛色是溫暖的棕色（mdamay），不是黑色（mqalux）喔！` },
+          { truku: `Ngiyaw mu. Uxay o, bhgay.`, zh: `我的貓。不是，白色的。`, correct: false, wrongReason: `ngiyaw 是「貓」、bhgay 是「白色」，這題旁邊的是棕色的狗（huling）。` },
+          { truku: `Huling mu. Uxay o, bhgay.`, zh: `我的狗。不是，白色的。`, correct: false, wrongReason: `動物對了是 huling（狗），但 bhgay 代表「白色」，圖中是棕色（mdamay）。` }
+        ],
+        hint1: `詞根線索：在 Basaw 身旁的動物是忠實的獵犬（huling），且牠的毛色與大地一樣，不是黑色的（mqalux）。`,
+        hint2: `結構拆解：「我的狗」是 huling mu；否定並改說「棕色」則是 Uxay o, mdamay。`,
+        explanation: `課文原文：Basaw 回答「Huling mu.（我的狗。）」與「Uxay o, mdamay.（不是，棕色的。）」。`
+      },
+      {
+        sceneType: `pet-white-cat`,
+        speaker: `A: Manu ka gaga kiyig su hug? ／ Mdamay hug?`,
+        speakerZh: `問：請問在你的旁邊是什麼？ ／ 棕色的嗎？`,
+        prompt: `情境轉換到第6課「句型練習」中的小貓！請依圖中動物與毛色選出正確回應：`,
+        options: [
+          { truku: `Ngiyaw mu. Uxay o, bhgay.`, zh: `我的貓。不是，白色的。`, correct: true, wrongReason: `` },
+          { truku: `Ngiyaw mu. Uxay o, mdamay.`, zh: `我的貓。不是，棕色的。`, correct: false, wrongReason: `圖中貓咪是潔白毛色（bhgay），對方問「棕色的嗎（Mdamay hug?）」，應該否定並說白色。` },
+          { truku: `Huling mu. Uxay o, bhgay.`, zh: `我的狗。不是，白色的。`, correct: false, wrongReason: `bhgay（白色）答對了，但圖中是貓（ngiyaw），不是狗（huling）。` },
+          { truku: `Ngiyaw mu. Kiya o, mqalux.`, zh: `我的貓。是的，黑色的。`, correct: false, wrongReason: `mqalux 是「黑色」，與圖中的白色貓咪不符。` }
+        ],
+        hint1: `字彙線索：第6課句型練習將「狗」換成「貓（ngiyaw）」，圖中這隻貓像白雲一樣純潔。`,
+        hint2: `詞義對照：「貓」是 ngiyaw；「白色」是 bhgay（不是白色以外的棕色 mdamay）。`,
+        explanation: `句型練習原文：Ngiyaw mu.（我的貓。）→ Mdamay hug?（棕色的嗎？）→ Uxay o, bhgay.（不是，白色的。）`
+      },
+      {
+        sceneType: `pet-black-dog`,
+        speaker: `補充會話：Mqalux ka huling su hug?`,
+        speakerZh: `問：你的狗是黑色的嗎？`,
+        prompt: `看圖中這隻毛色漆黑的小狗，如果你是主人，下列哪一句才符合圖意？`,
+        options: [
+          { truku: `Kiya o, mqalux ka huling mu.`, zh: `是的，我的狗是黑色的。`, correct: true, wrongReason: `` },
+          { truku: `Aji, mdamay ka huling mu.`, zh: `不是，我的狗是棕色的。`, correct: false, wrongReason: `mdamay 是棕色，但圖中的狗正是黑色的（mqalux）！` },
+          { truku: `Aji, bhgay ka ngiyaw mu.`, zh: `不是，我的貓是白色的。`, correct: false, wrongReason: `bhgay 是白色、ngiyaw 是貓，都與黑狗圖意不同。` },
+          { truku: `Kiya o, mdamay ka ngiyaw mu.`, zh: `是的，我的貓是棕色的。`, correct: false, wrongReason: `這題同時把動物（huling）和顏色（mqalux）都換錯了。` }
+        ],
+        hint1: `觀察圖卡：這隻狗全身漆黑，因此要對「Mqalux ka huling su hug?」做出肯定回答。`,
+        hint2: `詞義對照：mqalux＝黑色，huling mu＝我的狗，肯定回答用 Kiya o。`,
+        explanation: `面對黑色小狗，回答肯定句並重申核心詞彙「mqalux（黑色）」與「huling mu（我的狗）」。`
+      }
+    ]
+  },
+  {
+    id: 1,
+    lesson: `第 7 課`,
+    title: `概念理解關：教室方位與文具尋寶`,
+    trukuTitle: `Nii hini ka mtgsa`,
+    desc: `理解近處（nii / hini）與遠處（gaga）的概念差異，在部落教室空間裡尋出老師與筆、書、橡皮擦！`,
+    grammarNotes: [
+      `<strong>近處 vs 遠處指示詞：</strong><code>nii</code>（在這裡）搭配 <code>hini</code>（這裡），指離說話者近的方位；<code>gaga</code>（在那裡）指離說話者較遠的方位。`,
+      `<strong>疑問詞「哪裡」：</strong>詢問位置用 <code>inu</code>，常構成 <code>Gaga inu ka ... hug?</code>（請問……在哪裡？）。`,
+      `<strong>教室必備文具圖卡：</strong><code>ppatas</code>（筆）、<code>patas</code>（書本）、<code>srus</code>（橡皮擦，學習詞表作 <code>ssrus</code>）。`
+    ],
+    questions: [
+      {
+        sceneType: `classroom-teacher`,
+        speaker: `Gaga inu ka mtgsa hug?`,
+        speakerZh: `請問老師在哪裡？`,
+        prompt: `看教室平面圖，老師（mtgsa）就站在靠近我們的講台「這裡」。哪一句回答能正確表達「近處在這裡」？`,
+        options: [
+          { truku: `Nii hini.`, zh: `在這裡。（近處）`, correct: true, wrongReason: `` },
+          { truku: `Gaga ka mtgsa.`, zh: `老師在那裡。（遠處）`, correct: false, wrongReason: `gaga 用於指離說話者較遠的位置「那裡」，但老師就站在近處講台！` },
+          { truku: `Gaga bukuy.`, zh: `在後面。`, correct: false, wrongReason: `bukuy 是「後面」，且 gaga 代表遠處，與講台近處位置不符。` },
+          { truku: `Gaga inu.`, zh: `在哪裡。`, correct: false, wrongReason: `inu 是疑問詞「哪裡」，不能用來回答位置問題。` }
+        ],
+        hint1: `概念線索：第7課強調「Nii?（這裡？）」與「Gaga?（那裡？）」是正反對應詞，近處要選 N- 開頭的詞。`,
+        hint2: `結構拆解：nii（在這裡）＋ hini（這裡）＝ Nii hini.（就在這裡。）`,
+        explanation: `課文第1–2句：「Gaga inu ka mtgsa hug?（請問老師在哪裡？）」「Nii hini.（在這裡。）」`
+      },
+      {
+        sceneType: `classroom-pen`,
+        speaker: `Gaga inu ka ppatas su hug?`,
+        speakerZh: `請問你的筆在哪裡？`,
+        prompt: `尋寶雷達指向教室遠處窗邊的桌子上放著一支筆（ppatas）。該如何用第7課課文回答？`,
+        options: [
+          { truku: `Gaga ka ppatas mu.`, zh: `我的筆在那裡。`, correct: true, wrongReason: `` },
+          { truku: `Nii hini ka ppatas mu.`, zh: `我的筆在這裡。`, correct: false, wrongReason: `nii hini 表示離自己很近的「這裡」，但這支筆在遠處的窗邊桌上喔！` },
+          { truku: `Gaga ka patas mu.`, zh: `我的書在那裡。`, correct: false, wrongReason: `注意一字之差！patas 是「書」，多了一個 p 的 ppatas 才是「筆」。` },
+          { truku: `Nii hini ka srus mu.`, zh: `我的橡皮擦在這裡。`, correct: false, wrongReason: `srus 是「橡皮擦」，且 nii hini 是近處，與遠處的筆不符。` }
+        ],
+        hint1: `字形分辨：表示書寫工具的「筆」字首有雙寫 pp-；位置在遠處，要使用 gaga。`,
+        hint2: `詞義對照：ppatas＝筆；gaga＝在那裡；mu＝我的。合起來就是 Gaga ka ppatas mu.`,
+        explanation: `課文第3–4句：「Gaga inu ka ppatas su hug?」「Gaga ka ppatas mu.（我的筆在那裡。）」注意 ppatas（筆）與 patas（書）的區別！`
+      },
+      {
+        sceneType: `classroom-treasure`,
+        speaker: `教室文具尋寶任務：請點擊畫面中「書本」或「橡皮擦」卡片確認線索，再選出正確配對！`,
+        speakerZh: `尋找放在講台前方（brah）的「橡皮擦」與遠處櫃上的「書本」`,
+        prompt: `如果「橡皮擦」就在我前面的這裡（nii brah mu），而「書本」在遠處那裡（gaga），下列哪一組詞彙完全對應正確？`,
+        hotspots: [
+          { id: `spot-eraser`, label: `檢視近處前方線索`, desc: `物品：橡皮擦（可擦拭字跡）｜方位：在我前面（nii brah mu）` },
+          { id: `spot-book`, label: `檢視遠處書櫃線索`, desc: `物品：書本（閱讀用）｜方位：在遠處（gaga）` }
+        ],
+        options: [
+          { truku: `橡皮擦 = srus ／ 書本 = patas`, zh: `Nii brah mu ka srus; gaga ka patas.`, correct: true, wrongReason: `` },
+          { truku: `橡皮擦 = patas ／ 書本 = ppatas`, zh: `把書本和筆混淆了`, correct: false, wrongReason: `patas 是「書本」，ppatas 是「筆」，都不是橡皮擦（srus）。` },
+          { truku: `橡皮擦 = srus ／ 書本 = ppatas`, zh: `書本多了一個 p`, correct: false, wrongReason: `橡皮擦 srus 對了，但 ppatas 是「筆」，「書本」沒有雙寫 p，應為 patas。` },
+          { truku: `橡皮擦 = lblak ／ 書本 = patas`, zh: `lblak 是紙張不是橡皮擦`, correct: false, wrongReason: `第7課教學要領中，lblak 是「紙張」，「橡皮擦」才是 srus。` }
+        ],
+        hint1: `詞彙區分：第7課教學要領列了四樣文具——ppatas（筆）、lblak（紙張）、patas（書本）、srus（橡皮擦）。`,
+        hint2: `字根聯想：srus 是橡皮擦；patas 是書本；brah 是前面，所以在我前面是 nii brah mu。`,
+        explanation: `第7課四項教室文具精準掌握：ppatas（筆）、patas（書本）、srus（橡皮擦，詞表作 ssrus）、lblak（紙張），搭配方位 nii hini / brah / gaga。`
+      }
+    ]
+  },
+  {
+    id: 2,
+    lesson: `第 8 課`,
+    title: `操作程序關：物品與屬性對比`,
+    trukuTitle: `Manu ka nii?`,
+    desc: `依照「1.辨識桌椅物品 → 2.天平操作輕重對比 → 3.完成肯定/否定句判讀」三步驟程序，掌握 tluan、tleengan、shjil 與 lhkah。`,
+    grammarNotes: [
+      `<strong>物品名稱：</strong><code>tluan</code>（桌子，書桌稱 <code>tluan matas</code>）、<code>tleengan</code>（椅子）。`,
+      `<strong>相反屬性詞：</strong><code>shjil</code>（重）與 <code>lhkah</code>（輕）互為反義；加上 <code>bi</code> 表示「非常／很」（如 <code>shjil bi</code> 很重）。`,
+      `<strong>直接肯定與否定：</strong>對事物屬性直接回答「是」用 <code>Kiya o</code>；回答「不是」用 <code>Aji o</code>。`
+    ],
+    questions: [
+      {
+        sceneType: `scale-step-1`,
+        procStep: 1,
+        speaker: `步驟一（辨識物品）：Manu ka nii?`,
+        speakerZh: `問：這是什麼？`,
+        prompt: `【操作程序 1/3】請先辨識放入檢驗台左側的實木書桌，用第8課課文句型說出它的名稱：`,
+        options: [
+          { truku: `Tluan matas ka nii.`, zh: `這是書桌。`, correct: true, wrongReason: `` },
+          { truku: `Tleengan ka nii.`, zh: `這是椅子。`, correct: false, wrongReason: `tleengan 是「椅子」，左側放入的是用來寫字讀書的書桌（tluan matas）。` },
+          { truku: `Patas ka nii.`, zh: `這是書。`, correct: false, wrongReason: `patas 是書本；把書本放上去讀寫的「書桌」叫做 tluan matas。` },
+          { truku: `Srus ka nii.`, zh: `這是橡皮擦。`, correct: false, wrongReason: `srus 是橡皮擦，不是書桌（tluan matas）。` }
+        ],
+        hint1: `詞彙結構：桌子叫 tluan，加上表示寫字讀書的 matas，就成為專門的「書桌」。`,
+        hint2: `句型對照：「這是……。」的句型是 …… ka nii，因此書桌就是 Tluan matas ka nii.`,
+        explanation: `步驟一完成！課文第1–2句：「Manu ka nii?（這是什麼？）」「Tluan matas ka nii.（這是書桌。）」`
+      },
+      {
+        sceneType: `scale-step-2`,
+        procStep: 2,
+        speaker: `步驟二（操作輕重對比）：點擊比較按鈕，觀察書桌與椅子的天平傾斜！`,
+        speakerZh: `比較 tluan matas（書桌）與 tleengan（椅子）的重量差異`,
+        prompt: `【操作程序 2/3】操作上方天平後，你觀察到書桌沉下、椅子輕巧抬起。哪一組對比描述完全正確？`,
+        hotspots: [
+          { id: `weigh-desk`, label: `測試書桌重量（tluan matas）`, desc: `天平明顯下沉！實木書桌很有份量 → shjil bi（很重）` },
+          { id: `weigh-chair`, label: `測試椅子重量（tleengan）`, desc: `天平輕鬆抬起！小木椅方便搬動 → lhkah bi（很輕）` }
+        ],
+        options: [
+          { truku: `Shjil bi ka tluan matas; lhkah bi ka tleengan.`, zh: `書桌很重；椅子很輕。`, correct: true, wrongReason: `` },
+          { truku: `Lhkah bi ka tluan matas; shjil bi ka tleengan.`, zh: `書桌很輕；椅子很重。`, correct: false, wrongReason: `剛好顛倒了！shjil 才是「重」，lhkah 才是「輕」。` },
+          { truku: `Shjil bi ka tleengan; shjil bi ka tluan matas.`, zh: `椅子很重；書桌很重。`, correct: false, wrongReason: `椅子在天平上較輕，應該用反義詞 lhkah（輕）。` },
+          { truku: `Lhkah bi ka tleengan; lhkah bi ka patas.`, zh: `椅子很輕；書很輕。`, correct: false, wrongReason: `這組漏掉了核心物品「書桌（tluan matas）」與「重（shjil）」。` }
+        ],
+        hint1: `記憶技巧：shjil 發音沉實代表「重」，lhkah 輕快代表「輕」。`,
+        hint2: `對照天平結果：tluan matas（書桌）＝ shjil bi（很重）；tleengan（椅子）＝ lhkah bi（很輕）。`,
+        explanation: `步驟二完成！書桌份量大是 shjil bi（很重），椅子輕巧是 lhkah bi（很輕），兩者呈現鮮明對比。`
+      },
+      {
+        sceneType: `scale-step-3`,
+        procStep: 3,
+        speaker: `步驟三（邏輯問答檢驗）：Lhkah bi ka tluan gaga hug?`,
+        speakerZh: `問：那張桌子很輕嗎？`,
+        prompt: `【操作程序 3/3】遇到與事實相反的提問「那張桌子很輕嗎？」，請依第8課「補充會話」選出正確的否定修正句：`,
+        options: [
+          { truku: `Aji o, shjil bi.`, zh: `不是，很重。`, correct: true, wrongReason: `` },
+          { truku: `Kiya o, shjil bi.`, zh: `是的，很重。`, correct: false, wrongReason: `問題問的是「很輕嗎（Lhkah bi ... hug?）」，既然桌子其實很重，就不能回答 Kiya o（是的）！` },
+          { truku: `Aji o, lhkah bi.`, zh: `不是，很輕。`, correct: false, wrongReason: `如果用 Aji o（不是）否定「很輕」，後面卻又說「很輕（lhkah bi）」，語意會自相矛盾喔。` },
+          { truku: `Kiya o, lhkah bi.`, zh: `是的，很輕。`, correct: false, wrongReason: `實木桌子明明很重（shjil），不能同意它很輕。` }
+        ],
+        hint1: `邏輯判斷：題目問「很輕嗎？（Lhkah bi ... hug?）」，先用「不是（Aji o）」否定，再接真實屬性「很重」。`,
+        hint2: `課本原句：補充會話(二)「Lhkah bi ka tluan gaga hug?」→「Aji o, shjil bi.」`,
+        explanation: `三步驟程序全數完成！第8課補充會話強調：先以 Aji o 否定錯誤前提，再補上正確屬性 shjil bi（很重）。`
+      }
+    ]
+  },
+  {
+    id: 3,
+    lesson: `第 9 課`,
+    title: `判讀應用關：家族稱謂與職業辨識`,
+    trukuTitle: `Bubu mu`,
+    desc: `判讀部落人物對話與發音線索，辨識媽媽（bubu）及部落裡不同家人與職業（qpahun）的太魯閣語說法。`,
+    grammarNotes: [
+      `<strong>「ee」頓音規則：</strong><code>seejiq</code>（人）字詞中含有 <code>ee</code>，第二個 <code>e</code> 字母必定讀成頓音（如 <code>seejiq Truku</code> 太魯閣族人）。`,
+      `<strong>詢問工作：</strong><code>Manu qpahun na ka hiya?</code>（他是做什麼工作？），其中 <code>qpahun</code> 是動詞 <code>qmpah</code>（工作）的名詞後綴型。`,
+      `<strong>常見親屬與職業：</strong><code>bubu</code>（媽媽）、<code>tama</code>（爸爸）、<code>mqlahang mnarux</code>（護士）、<code>mtgsa</code>（老師）、<code>qmpah dxgal</code>（農夫）、<code>mtabug</code>（牧師）。`
+    ],
+    questions: [
+      {
+        sceneType: `family-nurse`,
+        speaker: `Ima ka seejiq gaga? ／ Manu qpahun na ka hiya?`,
+        speakerZh: `問：那個人是誰？ ／ 她是做什麼工作？`,
+        prompt: `看診所門口親切照顧病人的長輩，選出完整符合第9課課文的判讀回答：`,
+        options: [
+          { truku: `Bubu mu ka gaga. Mqlahang mnarux ka hiya.`, zh: `那是我媽媽。她是照顧病人的護士。`, correct: true, wrongReason: `` },
+          { truku: `Tama mu ka gaga. Mqlahang mnarux ka hiya.`, zh: `那是我爸爸。他是照顧病人的護士。`, correct: false, wrongReason: `職業對了，但人物稱謂 tama 是「爸爸」，圖中與第9課課文主角是媽媽（bubu）喔！` },
+          { truku: `Bubu mu ka gaga. Mtgsa ka hiya.`, zh: `那是我媽媽。她是老師。`, correct: false, wrongReason: `mtgsa 是「老師」，不是照顧病人（mnarux）的護士（mqlahang mnarux）。` },
+          { truku: `Payi mu ka gaga. Qmpah dxgal ka hiya.`, zh: `那是我奶奶。她是農夫。`, correct: false, wrongReason: `payi 是奶奶、qmpah dxgal 是農夫，皆與圖中診所護理情境不同。` }
+        ],
+        hint1: `詞彙拆解：mqlahang 是「照顧」，mnarux 是「病／生病」，合起來就是「照顧病人的護士」。`,
+        hint2: `課文對照：「那是我媽媽」＝ Bubu mu ka gaga.；「她是護士」＝ Mqlahang mnarux ka hiya.`,
+        explanation: `第9課課文完整呈現親屬與職業：「Bubu mu ka gaga.（那是我媽媽。）」「Mqlahang mnarux ka hiya.（她是照顧病人的護士。）」`
+      },
+      {
+        sceneType: `family-pronounce`,
+        speaker: `語音與構詞判讀：教師手冊第9課特別提醒「seejiq」的唸法與「qpahun」的詞義！`,
+        speakerZh: `請根據《教師手冊》附註選出正確的語音與構詞判讀`,
+        prompt: `下列關於第9課字詞「seejiq」與「qpahun」的說明，哪一項完全正確？`,
+        options: [
+          { truku: `seejiq 第二個 e 讀成頓音，義為「人」；qpahun 義為「工作」。`, zh: `精準掌握頓音規則與字根衍伸`, correct: true, wrongReason: `` },
+          { truku: `seejiq 的 ee 要拉長音不頓斷；qpahun 義為「病人」。`, zh: `把頓音與 mnarux 搞混了`, correct: false, wrongReason: `「病人／病」是 mnarux；且凡有「…ee…」組成的詞，第二個 e 必須讀成「頓音」。` },
+          { truku: `seejiq 專指「老師」；qpahun 專指「媽媽」。`, zh: `老師是 mtgsa，媽媽是 bubu`, correct: false, wrongReason: `seejiq 是「人類／族群／別人」，qpahun 是「工作」。` },
+          { truku: `seejiq 沒有頓音；qpahun 是「學校」的意思。`, zh: `學校是 ptasan`, correct: false, wrongReason: `第9課明確指出「seejiq」第二個 e 讀成頓音；「工作」是 qpahun（學校為 ptasan）。` }
+        ],
+        hint1: `課本附註線索：教師手冊說「族語字詞中凡有 …ee… 組成的字詞的第二個 e 字母必定讀成頓音」。`,
+        hint2: `詞義線索：seejiq Truku＝太魯閣族人，因此 seejiq 是「人」；Manu qpahun su＝你在做什麼「工作」。`,
+        explanation: `太魯閣語書寫與發音要訣：seejiq 的第二個 e 讀頓音；qpahun 是動詞 qmpah（工作）加上後綴的「工作」名詞。`
+      },
+      {
+        sceneType: `family-jobs`,
+        speaker: `A: Manu qpahun na ka tama su? ／ B: ______`,
+        speakerZh: `問：你爸爸在做什麼工作？`,
+        prompt: `觀察右側田園裡拿著農具耕作的爸爸（tama），從第9課「補充會話」選出最適合的應用回答：`,
+        options: [
+          { truku: `Qmpah dxgal.`, zh: `農夫（在土地上耕作）。`, correct: true, wrongReason: `` },
+          { truku: `Mtabug.`, zh: `牧師。`, correct: false, wrongReason: `mtabug 在第9課補充會話中指「牧師」，不是耕田的農夫。` },
+          { truku: `Smalu sapah.`, zh: `建築（業）。`, correct: false, wrongReason: `sapah 是家／房子，smalu sapah 是蓋房子的建築業。` },
+          { truku: `Mqlahang mnarux.`, zh: `護士。`, correct: false, wrongReason: `mqlahang mnarux 是照顧病人的護士，不是田間耕作的農夫。` }
+        ],
+        hint1: `字根線索：dxgal 是「土地／泥土」，qmpah 是「工作」，在土地上工作的人就是農夫！`,
+        hint2: `課本補充會話(四)：Manu qpahun na ka tama su? → B1: Qmpah dxgal.（農夫。）`,
+        explanation: `學會舉一反三！補充會話中的四大職業：qmpah dxgal（農夫）、mtabug（牧師）、smalu sapah（建築業）、mqlahang mnarux（護士）。`
+      }
+    ]
+  },
+  {
+    id: 4,
+    lesson: `第 10 課`,
+    title: `綜合任務關：數量顏色與所有權大挑戰`,
+    trukuTitle: `Patas embanah`,
+    desc: `統合前四關所學！在書桌上擺放指定數量（kingal、dha、tru）與顏色（embanah、mqalux）的書本，並判斷所有權（nnima、nmtgsa）。`,
+    grammarNotes: [
+      `<strong>數量 1 至 3：</strong><code>kingal</code>（一）、<code>dha</code>（二）、<code>tru</code>（三）；補充會話亦學到 <code>spat</code>（四）、<code>mataru</code>（六）、<code>empitu</code>（七）。`,
+      `<strong>顏色與存在句：</strong><code>embanah</code>（紅色）、<code>mqalux</code>（黑色）；詢問某處「有」沒有東西用 <code>Niqan ... ka babaw ... hug?</code>。`,
+      `<strong>所有權問答：</strong>「誰的」用 <code>nnima</code>，「老師的」用 <code>nmtgsa</code>（「我的」獨立回答用 <code>naku</code>）。`
+    ],
+    questions: [
+      {
+        sceneType: `desk-builder`,
+        speaker: `Tru patas ka gaga babaw tluan matas. Embanah ka kingal, mqalux ka dha.`,
+        speakerZh: `在桌子的上面有三本書。一本是紅色的，兩本是黑色的。`,
+        prompt: `【綜合操作任務】請利用下方「＋／－」按鈕，在書桌上擺出與課文句子完全相符的紅書（embanah）與黑書（mqalux）數量！`,
+        isDeskBuilder: true,
+        targetRed: 1,
+        targetBlack: 2,
+        hint1: `數量拆解：桌面總共有 tru（三）本書，分別是 kingal 本紅色（embanah）與 dha 本黑色（mqalux）。`,
+        hint2: `數詞對照：kingal ＝ 1，dha ＝ 2，tru ＝ 3。所以紅書設為 1 本、黑書設為 2 本！`,
+        explanation: `擺設精準無誤！Embanah ka kingal（一本是紅色的），mqalux ka dha（兩本是黑色的），合計 tru（三）本書在 babaw tluan matas（桌面上）。`
+      },
+      {
+        sceneType: `desk-ownership`,
+        speaker: `Nnima ka patas embanah hug?`,
+        speakerZh: `請問紅色的書是誰的？`,
+        prompt: `桌上的紅書（patas embanah）正等著歸還主人。依第10課課文與語法，選出「紅色的書是老師的」正確寫法：`,
+        options: [
+          { truku: `Nmtgsa ka patas embanah.`, zh: `紅色的書是老師的。`, correct: true, wrongReason: `` },
+          { truku: `Mtgsa ka patas embanah.`, zh: `缺少表示「……的」前綴 n-`, correct: false, wrongReason: `mtgsa 是「老師」本身；要表達「老師的（所有格）」，必須加上前綴 n- 成為 nmtgsa！` },
+          { truku: `Nnima ka patas embanah.`, zh: `這是重複問句「是誰的」`, correct: false, wrongReason: `nnima 是疑問詞「誰的」，不能拿來當成肯定答案喔。` },
+          { truku: `Nmtgsa ka patas mqalux.`, zh: `黑色的書是老師的。`, correct: false, wrongReason: `這句把紅書（patas embanah）換成黑書（patas mqalux）了。` }
+        ],
+        hint1: `構詞規則：疑問詞「誰」是 ima →「誰的」加上 n 變成 nnima；同理「老師」是 mtgsa →「老師的」也加 n-！`,
+        hint2: `課文第5句：Nmtgsa ka patas embanah.（紅色的書是老師的。）`,
+        explanation: `太棒了！你掌握了太魯閣語所有格前綴 n- 的規則：ima → nnima（誰的），mtgsa → nmtgsa（老師的）。`
+      },
+      {
+        sceneType: `rainbow-synthesis`,
+        speaker: `最終試煉（第10課補充會話）：Nnima ka patas bhgay nii? ／ Aji naku, mbanah ka naku.`,
+        speakerZh: `這白色的書是誰的？ ／ 不是我的，紅色是我的。`,
+        prompt: `最後一題！結合第6至10課所學，若桌上共有「一本白書、一本紅書、一本黑書（共 tru 本）」，且「紅書是我的（naku），黑書是老師的（nmtgsa）」，下列哪句總結完全正確？`,
+        options: [
+          { truku: `Tru patas ka babaw tluan; naku ka embanah, nmtgsa ka mqalux.`, zh: `桌上有三本書；紅色的是我的，黑色的是老師的。`, correct: true, wrongReason: `` },
+          { truku: `Dha patas ka babaw tluan; nmtgsa ka embanah, naku ka bhgay.`, zh: `數量與所有權皆不符`, correct: false, wrongReason: `白、紅、黑合計是三本（tru），不是兩本（dha）；而且題目說紅書是我的（naku）。` },
+          { truku: `Tru patas ka babaw tleengan; naku ka mdamay.`, zh: `物品位置與顏色皆錯`, correct: false, wrongReason: `tleengan 是椅子而非桌子（tluan），且桌上沒有棕色書（mdamay）。` },
+          { truku: `Kingal patas ka babaw tluan; nnima ka mqalux.`, zh: `只有一本不合題意`, correct: false, wrongReason: `kingal 是「一」，而且後半句變成了疑問句 nnima（誰的）。` }
+        ],
+        hint1: `逐項核對：共幾本（tru=3）？在哪裡（babaw tluan 桌上）？誰的紅書（naku 我的）？誰的黑書（nmtgsa 老師的）？`,
+        hint2: `結構對照：Tru patas（三本書）＋ babaw tluan（桌上）＋ naku ka embanah（紅色的是我的）＋ nmtgsa ka mqalux（黑色的是老師的）。`,
+        explanation: `試煉圓滿成功！你已能流暢串聯數量（kingal, dha, tru）、顏色（embanah, mqalux, bhgay）、物品方位（babaw tluan）與所有權（nnima, nmtgsa, naku）！`
+      }
+    ]
+  }
+];
+
+// ---------------------------------------------------------------------------
+// 2. Application State & Persistence (Strictly using window.notebookAppApi)
+// ---------------------------------------------------------------------------
+
+const DEFAULT_STATE = {
+  currentStage: 0,
+  highestUnlocked: 0,
+  stageStep: [0, 0, 0, 0, 0],
+  clearedStages: [],
+  earnedBadges: [],
+  hintTierByKey: {},
+  correctCount: 0,
+  hintsUsedCount: 0,
+  soundEnabled: true,
+  vocabOpen: false,
+  vocabLessonFilter: `all`,
+  deskRed: 0,
+  deskBlack: 0,
+  activeHotspot: ``,
+  inspectedHotspots: {}
+};
+
+let appState = cloneState(DEFAULT_STATE);
+let transientFeedback = null;
+let selectedOptionIndex = null;
+let audioCtx = null;
+
+function cloneState(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+function getQuestionKey(stageIdx, stepIdx) {
+  return `s${stageIdx}_q${stepIdx}`;
+}
+
+async function loadSavedState() {
+  const pill = document.getElementById(`save-status-pill`);
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = {
+          ...cloneState(DEFAULT_STATE),
+          ...saved,
+          stageStep: Array.isArray(saved.stageStep) && saved.stageStep.length === 5 ? saved.stageStep : [0, 0, 0, 0, 0],
+          clearedStages: Array.isArray(saved.clearedStages) ? saved.clearedStages : [],
+          earnedBadges: Array.isArray(saved.earnedBadges) ? saved.earnedBadges : [],
+          hintTierByKey: saved.hintTierByKey && typeof saved.hintTierByKey === `object` ? saved.hintTierByKey : {},
+          inspectedHotspots: saved.inspectedHotspots && typeof saved.inspectedHotspots === `object` ? saved.inspectedHotspots : {}
+        };
+      }
+      if (pill) pill.textContent = `進度已自動儲存`;
+    } else {
+      if (pill) pill.textContent = `本機練習模式`;
+    }
+  } catch (err) {
+    if (pill) pill.textContent = `進度載入完成`;
+  }
+}
+
+async function persistState() {
+  const pill = document.getElementById(`save-status-pill`);
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+      if (pill) pill.textContent = `進度已同步儲存`;
+    }
+  } catch (err) {
+    if (pill) pill.textContent = `暫存同步失敗`;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 3. Gentle Web Audio Feedback (Zero external audio files)
+// ---------------------------------------------------------------------------
+
+function playTone(kind) {
+  if (!appState.soundEnabled) return;
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === `suspended`) audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (kind === `success`) {
+      osc.type = `sine`;
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now);
+      osc.stop(now + 0.29);
+    } else if (kind === `badge`) {
+      osc.type = `triangle`;
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      osc.frequency.setValueAtTime(783.99, now + 0.18);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+      osc.start(now);
+      osc.stop(now + 0.43);
+    } else if (kind === `error`) {
+      osc.type = `sine`;
+      osc.frequency.setValueAtTime(260, now);
+      osc.frequency.setValueAtTime(220, now + 0.1);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    } else {
+      osc.type = `sine`;
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.start(now);
+      osc.stop(now + 0.11);
+    }
+  } catch (e) {
+    // Audio optional
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 4. SVG Scene & Badge Artwork (All colors use CSS variables!)
+// ---------------------------------------------------------------------------
+
+function buildSceneSvg(question) {
+  const type = question.sceneType;
+  if (type === `pet-brown-dog` || type === `pet-black-dog`) {
+    const furColor = type === `pet-brown-dog` ? `var(--swatch-brown)` : `var(--swatch-black)`;
+    const earColor = type === `pet-brown-dog` ? `var(--on-primary-container)` : `var(--on-surface-variant)`;
+    const labelText = type === `pet-brown-dog` ? `mdamay (棕色)` : `mqalux (黑色)`;
+    return `<svg viewBox="0 0 460 190" role="img" aria-label="太魯閣族庭院與小狗情境圖">
+      <rect x="10" y="10" width="440" height="170" rx="12" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+      <path d="M20 148 Q120 132 230 146 T440 142 L440 170 L20 170 Z" fill="var(--tertiary-container)"/>
+      <!-- Traditional woven diamond motif banner -->
+      <polygon points="48,36 62,24 76,36 62,48" fill="none" stroke="var(--primary)" stroke-width="2"/>
+      <polygon points="56,36 62,30 68,36 62,42" fill="var(--primary)"/>
+      <text x="90" y="40" fill="var(--on-surface-variant)" font-size="13" font-weight="700">Basaw kiyig（Basaw 的旁邊）</text>
+      <!-- Dog silhouette -->
+      <g transform="translate(185, 58)">
+        <ellipse cx="48" cy="64" rx="40" ry="22" fill="${furColor}"/>
+        <circle cx="84" cy="40" r="18" fill="${furColor}"/>
+        <ellipse cx="74" cy="38" rx="6" ry="12" fill="${earColor}"/>
+        <path d="M12 58 Q-6 42 6 32" fill="none" stroke="${furColor}" stroke-width="7" stroke-linecap="round"/>
+        <rect x="22" y="74" width="10" height="22" rx="4" fill="${furColor}"/>
+        <rect x="64" y="74" width="10" height="22" rx="4" fill="${furColor}"/>
+        <circle cx="90" cy="36" r="3" fill="var(--swatch-white)"/>
+        <circle cx="101" cy="42" r="3.5" fill="var(--secondary)"/>
+        <path d="M68 52 Q84 58 96 52" fill="none" stroke="var(--primary)" stroke-width="4"/>
+      </g>
+      <rect x="308" y="102" width="120" height="32" rx="16" fill="var(--surface-card)" stroke="var(--outline-variant)"/>
+      <text x="368" y="122" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">${labelText}</text>
+    </svg>`;
+  }
+
+  if (type === `pet-white-cat`) {
+    return `<svg viewBox="0 0 460 190" role="img" aria-label="白色小貓情境圖">
+      <rect x="10" y="10" width="440" height="170" rx="12" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+      <path d="M20 148 Q130 135 240 146 T440 142 L440 170 L20 170 Z" fill="var(--tertiary-container)"/>
+      <text x="34" y="40" fill="var(--on-surface-variant)" font-size="13" font-weight="700">第6課句型練習 ‧ 庭院旁</text>
+      <g transform="translate(185, 56)">
+        <ellipse cx="48" cy="64" rx="34" ry="22" fill="var(--swatch-white)" stroke="var(--outline)" stroke-width="2"/>
+        <circle cx="76" cy="38" r="17" fill="var(--swatch-white)" stroke="var(--outline)" stroke-width="2"/>
+        <polygon points="62,26 67,10 75,22" fill="var(--swatch-white)" stroke="var(--outline)" stroke-width="2"/>
+        <polygon points="79,22 87,10 91,26" fill="var(--swatch-white)" stroke="var(--outline)" stroke-width="2"/>
+        <circle cx="72" cy="36" r="2.5" fill="var(--on-surface)"/>
+        <circle cx="83" cy="36" r="2.5" fill="var(--on-surface)"/>
+        <polygon points="76,41 80,41 78,44" fill="var(--primary)"/>
+        <path d="M14 66 Q-8 50 4 30" fill="none" stroke="var(--outline)" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <rect x="308" y="102" width="120" height="32" rx="16" fill="var(--surface-card)" stroke="var(--outline-variant)"/>
+      <text x="368" y="122" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">bhgay (白色)</text>
+    </svg>`;
+  }
+
+  if (type === `classroom-teacher` || type === `classroom-pen` || type === `classroom-treasure`) {
+    const teacherActive = type === `classroom-teacher`;
+    const penActive = type === `classroom-pen`;
+    const treasureActive = type === `classroom-treasure`;
+    return `<svg viewBox="0 0 460 205" role="img" aria-label="太魯閣語教室平面方位圖">
+      <rect x="10" y="10" width="440" height="185" rx="12" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+      <!-- Near zone (nii hini / brah) -->
+      <rect x="24" y="24" width="190" height="156" rx="10" fill="${teacherActive || treasureActive ? `var(--primary-container)` : `var(--surface-card)`}" stroke="${teacherActive ? `var(--primary)` : `var(--outline-variant)`}" stroke-width="2"/>
+      <text x="38" y="46" fill="var(--primary)" font-size="13" font-weight="700">近處：nii / hini（這裡）</text>
+      <!-- Far zone (gaga) -->
+      <rect x="246" y="24" width="190" height="156" rx="10" fill="${penActive || treasureActive ? `var(--tertiary-container)` : `var(--surface-card)`}" stroke="${penActive ? `var(--tertiary)` : `var(--outline-variant)`}" stroke-width="2"/>
+      <text x="260" y="46" fill="var(--tertiary)" font-size="13" font-weight="700">遠處：gaga（那裡）</text>
+
+      <!-- Teacher on near zone -->
+      <g transform="translate(52, 66)" opacity="${teacherActive ? `1` : `0.45`}">
+        <circle cx="28" cy="22" r="14" fill="var(--primary)"/>
+        <path d="M8 66 Q28 40 48 66 Z" fill="var(--primary)"/>
+        <text x="28" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">mtgsa（老師）</text>
+      </g>
+
+      <!-- Eraser in front (brah) on near zone -->
+      <g transform="translate(132, 92)" opacity="${treasureActive ? `1` : `0.45`}">
+        <rect x="6" y="14" width="38" height="22" rx="4" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <rect x="6" y="14" width="16" height="22" rx="4" fill="var(--surface-card)" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <text x="25" y="56" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">橡皮擦 (brah)</text>
+      </g>
+
+      <!-- Pen on far zone -->
+      <g transform="translate(274, 72)" opacity="${penActive ? `1` : `0.45`}">
+        <rect x="10" y="22" width="54" height="10" rx="3" transform="rotate(-25 35 27)" fill="var(--tertiary)"/>
+        <polygon points="58,12 68,14 60,22" fill="var(--on-surface)"/>
+        <text x="34" y="72" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">ppatas（筆）</text>
+      </g>
+
+      <!-- Book on far zone -->
+      <g transform="translate(360, 74)" opacity="${treasureActive ? `1` : `0.45`}">
+        <rect x="4" y="10" width="40" height="48" rx="4" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <line x1="12" y1="10" x2="12" y2="58" stroke="var(--surface-card)" stroke-width="2"/>
+        <text x="24" y="76" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">書本</text>
+      </g>
+    </svg>`;
+  }
+
+  if (type === `scale-step-1` || type === `scale-step-2` || type === `scale-step-3`) {
+    const inspectedDesk = Boolean(appState.inspectedHotspots[`weigh-desk`]);
+    const inspectedChair = Boolean(appState.inspectedHotspots[`weigh-chair`]);
+    const tilted = type === `scale-step-2` || type === `scale-step-3` || inspectedDesk || inspectedChair;
+    const beamRotate = tilted ? `-10` : `0`;
+    return `<svg viewBox="0 0 460 195" role="img" aria-label="書桌與椅子輕重對比天平圖">
+      <rect x="10" y="10" width="440" height="175" rx="12" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+      <!-- Stand -->
+      <polygon points="215,165 245,165 234,54 226,54" fill="var(--on-surface-variant)"/>
+      <rect x="180" y="165" width="100" height="10" rx="4" fill="var(--on-surface)"/>
+      <circle cx="230" cy="54" r="7" fill="var(--secondary)"/>
+
+      <!-- Balance Beam -->
+      <g transform="rotate(${beamRotate} 230 54)">
+        <line x1="85" y1="54" x2="375" y2="54" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+        <!-- Left Pan: Desk (tluan matas) -->
+        <line x1="95" y1="54" x2="95" y2="105" stroke="var(--outline)" stroke-width="2"/>
+        <rect x="52" y="105" width="86" height="10" rx="3" fill="var(--secondary)"/>
+        <!-- Desk icon -->
+        <rect x="65" y="74" width="60" height="8" rx="2" fill="var(--primary)"/>
+        <rect x="70" y="82" width="7" height="23" fill="var(--on-surface)"/>
+        <rect x="113" y="82" width="7" height="23" fill="var(--on-surface)"/>
+        <text x="95" y="134" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">tluan matas (書桌)</text>
+
+        <!-- Right Pan: Chair (tleengan) -->
+        <line x1="365" y1="54" x2="365" y2="105" stroke="var(--outline)" stroke-width="2"/>
+        <rect x="322" y="105" width="86" height="10" rx="3" fill="var(--secondary)"/>
+        <!-- Chair icon -->
+        <rect x="348" y="64" width="6" height="22" fill="var(--tertiary)"/>
+        <rect x="348" y="84" width="32" height="6" rx="2" fill="var(--tertiary)"/>
+        <rect x="348" y="90" width="6" height="15" fill="var(--on-surface)"/>
+        <rect x="374" y="90" width="6" height="15" fill="var(--on-surface)"/>
+        <text x="365" y="134" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">tleengan (椅子)</text>
+      </g>
+    </svg>`;
+  }
+
+  if (type === `family-nurse` || type === `family-pronounce` || type === `family-jobs`) {
+    const isJobs = type === `family-jobs`;
+    const isPronounce = type === `family-pronounce`;
+    if (isPronounce) {
+      return `<svg viewBox="0 0 460 180" role="img" aria-label="太魯閣語語音頓音與構詞圖示">
+        <rect x="10" y="10" width="440" height="160" rx="12" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+        <rect x="36" y="34" width="180" height="112" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+        <text x="126" y="76" text-anchor="middle" fill="var(--primary)" font-size="28" font-weight="700">s e [e] j i q</text>
+        <text x="126" y="106" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">第二個 e 讀成「頓音」</text>
+        <text x="126" y="128" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">意為：人、人類、族群</text>
+
+        <rect x="244" y="34" width="180" height="112" rx="10" fill="var(--tertiary-container)" stroke="var(--border-emerald)" stroke-width="1.5"/>
+        <text x="334" y="76" text-anchor="middle" fill="var(--tertiary)" font-size="26" font-weight="700">qpahun</text>
+        <text x="334" y="106" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">動詞 qmpah 後綴詞</text>
+        <text x="334" y="128" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">意為：工作、職業</text>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 460 185" role="img" aria-label="部落家族與職業情境圖">
+      <rect x="10" y="10" width="440" height="165" rx="12" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+      <circle cx="130" cy="70" r="24" fill="${isJobs ? `var(--tertiary)` : `var(--primary)`}"/>
+      <path d="M90 144 Q130 96 170 144 Z" fill="${isJobs ? `var(--tertiary)` : `var(--primary)`}"/>
+      <text x="130" y="164" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">${isJobs ? `tama（爸爸）` : `bubu（媽媽）`}</text>
+      <rect x="226" y="36" width="196" height="112" rx="12" fill="var(--surface-card)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+      ${isJobs ? `
+        <path d="M275 118 L305 64 M295 64 L318 76" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M260 124 Q324 108 388 124" fill="none" stroke="var(--secondary)" stroke-width="4"/>
+        <text x="324" y="138" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">在土地上耕作（農夫）</text>
+      ` : `
+        <rect x="309" y="54" width="30" height="30" rx="6" fill="var(--error-container)" stroke="var(--error)"/>
+        <path d="M324 60 L324 78 M315 69 L333 69" stroke="var(--error)" stroke-width="4" stroke-linecap="round"/>
+        <text x="324" y="114" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">照顧病人（mnarux）</text>
+        <text x="324" y="134" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">qpahun：職業身分</text>
+      `}
+    </svg>`;
+  }
+
+  // Stage 5: Desk Builder / Ownership / Rainbow Synthesis
+  if (type === `desk-builder` || type === `desk-ownership` || type === `rainbow-synthesis`) {
+    const redCount = type === `desk-builder` ? appState.deskRed : 1;
+    const blackCount = type === `desk-builder` ? appState.deskBlack : (type === `desk-ownership` ? 2 : 1);
+    const whiteCount = type === `rainbow-synthesis` ? 1 : 0;
+
+    let booksSvg = ``;
+    let cursorX = 115;
+    for (let i = 0; i < redCount; i++) {
+      booksSvg += `<g transform="translate(${cursorX}, 54)">
+        <rect x="0" y="0" width="42" height="54" rx="4" fill="var(--swatch-red)" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <line x1="8" y1="0" x2="8" y2="54" stroke="var(--surface-card)" stroke-width="2"/>
+        <text x="21" y="70" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">embanah</text>
+      </g>`;
+      cursorX += 62;
+    }
+    for (let j = 0; j < blackCount; j++) {
+      booksSvg += `<g transform="translate(${cursorX}, 54)">
+        <rect x="0" y="0" width="42" height="54" rx="4" fill="var(--swatch-black)" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <line x1="8" y1="0" x2="8" y2="54" stroke="var(--surface-card)" stroke-width="2"/>
+        <text x="21" y="70" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">mqalux</text>
+      </g>`;
+      cursorX += 62;
+    }
+    for (let k = 0; k < whiteCount; k++) {
+      booksSvg += `<g transform="translate(${cursorX}, 54)">
+        <rect x="0" y="0" width="42" height="54" rx="4" fill="var(--swatch-white)" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <line x1="8" y1="0" x2="8" y2="54" stroke="var(--outline)" stroke-width="2"/>
+        <text x="21" y="70" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="700">bhgay</text>
+      </g>`;
+      cursorX += 62;
+    }
+
+    const totalBooks = redCount + blackCount + whiteCount;
+    return `<svg viewBox="0 0 460 190" role="img" aria-label="書桌上的書本數量與顏色擺設圖">
+      <rect x="10" y="10" width="440" height="170" rx="12" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+      <text x="28" y="34" fill="var(--secondary)" font-size="13" font-weight="700">babaw tluan matas（書桌上面）‧ 目前書本總數：${totalBooks} 本</text>
+      <!-- Desk Top -->
+      <rect x="65" y="132" width="330" height="14" rx="4" fill="var(--secondary)"/>
+      <rect x="90" y="146" width="14" height="30" fill="var(--on-surface)"/>
+      <rect x="356" y="146" width="14" height="30" fill="var(--on-surface)"/>
+      ${booksSvg || `<text x="230" y="96" text-anchor="middle" fill="var(--on-surface-variant)" font-size="14">書桌目前是空的（ungat），請使用下方按鈕放入書本</text>`}
+    </svg>`;
+  }
+
+  return ``;
+}
+
+function buildBadgeSvg(badge, unlocked) {
+  const strokeMain = unlocked ? `var(--primary)` : `var(--outline)`;
+  const fillMain = unlocked ? `var(--tertiary)` : `var(--surface-container-high)`;
+  const accent = unlocked ? `var(--secondary)` : `var(--outline-variant)`;
+
+  let iconInner = ``;
+  if (badge.stage === 0) {
+    iconInner = `<circle cx="32" cy="30" r="9" fill="${fillMain}"/><path d="M22 44 Q32 34 42 44" stroke="${strokeMain}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  } else if (badge.stage === 1) {
+    iconInner = `<polygon points="32,18 46,32 32,46 18,32" fill="none" stroke="${strokeMain}" stroke-width="2.5"/><circle cx="32" cy="32" r="5" fill="${fillMain}"/>`;
+  } else if (badge.stage === 2) {
+    iconInner = `<line x1="20" y1="30" x2="44" y2="26" stroke="${strokeMain}" stroke-width="2.5"/><line x1="32" y1="22" x2="32" y2="44" stroke="${fillMain}" stroke-width="2.5"/>`;
+  } else if (badge.stage === 3) {
+    iconInner = `<path d="M32 22 L32 42 M22 32 L42 32" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round"/>`;
+  } else {
+    iconInner = `<path d="M18 38 A14 14 0 0 1 46 38" fill="none" stroke="${strokeMain}" stroke-width="3.5"/><path d="M23 38 A9 9 0 0 1 41 38" fill="none" stroke="${fillMain}" stroke-width="3"/>`;
+  }
+
+  return `<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+    <polygon points="32,4 58,32 32,60 6,32" fill="var(--surface-card)" stroke="${accent}" stroke-width="2"/>
+    <polygon points="32,10 52,32 32,54 12,32" fill="none" stroke="${strokeMain}" stroke-width="1.5"/>
+    ${iconInner}
+  </svg>`;
+}
+
+// ---------------------------------------------------------------------------
+// 5. Render Functions
+// ---------------------------------------------------------------------------
+
+function renderAll() {
+  renderMetrics();
+  renderMap();
+  renderBadges();
+  renderGrammarNotes();
+  renderArena();
+  renderVocabDrawer();
+  renderHeaderControls();
+}
+
+function renderHeaderControls() {
+  const soundBtn = document.getElementById(`sound-toggle-btn`);
+  if (soundBtn) {
+    soundBtn.textContent = appState.soundEnabled ? `提示音效：開啟` : `提示音效：靜音`;
+    soundBtn.setAttribute(`aria-pressed`, appState.soundEnabled ? `true` : `false`);
+  }
+  const vocabBtn = document.getElementById(`vocab-toggle-btn`);
+  if (vocabBtn) {
+    vocabBtn.setAttribute(`aria-expanded`, appState.vocabOpen ? `true` : `false`);
+  }
+  const vocabSec = document.getElementById(`vocab-drawer-section`);
+  if (vocabSec) {
+    vocabSec.hidden = !appState.vocabOpen;
+  }
+  const victory = document.getElementById(`victory-banner`);
+  if (victory) {
+    victory.hidden = appState.clearedStages.length < STAGES.length;
+  }
+}
+
+function renderMetrics() {
+  const clearedCount = appState.clearedStages.length;
+  const badgesCount = appState.earnedBadges.length;
+
+  const progEl = document.getElementById(`metric-progress`);
+  if (progEl) progEl.textContent = `${clearedCount} / ${STAGES.length}`;
+
+  const progNoteEl = document.getElementById(`metric-progress-note`);
+  if (progNoteEl) {
+    if (clearedCount === STAGES.length) {
+      progNoteEl.textContent = `五關全數通關榮耀`;
+    } else {
+      const current = STAGES[appState.currentStage];
+      progNoteEl.textContent = current ? `挑戰中：${current.lesson} ${current.trukuTitle}` : `準備啟程`;
+    }
+  }
+
+  const badgeEl = document.getElementById(`metric-badges`);
+  if (badgeEl) badgeEl.textContent = `${badgesCount} / ${BADGES.length}`;
+
+  const correctEl = document.getElementById(`metric-correct`);
+  if (correctEl) correctEl.textContent = `${appState.correctCount}`;
+
+  const hintNoteEl = document.getElementById(`metric-hints-note`);
+  if (hintNoteEl) hintNoteEl.textContent = `已使用提示：${appState.hintsUsedCount} 次`;
+}
+
+function renderMap() {
+  const grid = document.getElementById(`stage-map-grid`);
+  if (!grid) return;
+
+  const unlockedCount = Math.min(appState.highestUnlocked + 1, STAGES.length);
+  const summaryEl = document.getElementById(`map-unlock-summary`);
+  if (summaryEl) summaryEl.textContent = `已解鎖 ${unlockedCount} / ${STAGES.length} 關`;
+
+  grid.innerHTML = STAGES.map((stage, idx) => {
+    const isUnlocked = idx <= appState.highestUnlocked;
+    const isCleared = appState.clearedStages.includes(idx);
+    const isActive = idx === appState.currentStage;
+    const cls = [
+      `stage-node-btn`,
+      isActive ? `is-active` : ``,
+      isCleared ? `is-cleared` : ``
+    ].filter(Boolean).join(` `);
+
+    let statusText = `尚未解鎖`;
+    if (isCleared) statusText = `已通關 ‧ 獲徽章`;
+    else if (isActive) statusText = `正在試煉`;
+    else if (isUnlocked) statusText = `已解鎖可挑戰`;
+
+    const shortTitle = stage.title.split(`：`)[1] || stage.title;
+    return `<button type="button"
+      class="${cls}"
+      role="tab"
+      aria-selected="${isActive ? `true` : `false`}"
+      aria-disabled="${isUnlocked ? `false` : `true`}"
+      ${isUnlocked ? `` : `disabled`}
+      onclick="selectStage(${idx})"
+      aria-label="關卡${idx + 1} ${stage.lesson} ${shortTitle}，狀態：${statusText}">
+      <span class="stage-num-pill">${isCleared ? `✓` : (isUnlocked ? idx + 1 : `鎖`)}</span>
+      <span class="stage-node-lesson">${stage.lesson}</span>
+      <span class="stage-node-title">${shortTitle}</span>
+      <span class="stage-node-status">${statusText}</span>
+    </button>`;
+  }).join(``);
+}
+
+function renderBadges() {
+  const grid = document.getElementById(`badges-grid`);
+  const tag = document.getElementById(`badge-count-tag`);
+  if (tag) tag.textContent = `${appState.earnedBadges.length} / ${BADGES.length}`;
+  if (!grid) return;
+
+  grid.innerHTML = BADGES.map((b) => {
+    const unlocked = appState.earnedBadges.includes(b.id);
+    return `<div class="badge-slot ${unlocked ? `is-unlocked` : `is-locked`}" aria-label="${b.name}，${unlocked ? `已獲得` : `尚未解鎖`}">
+      <div class="badge-emblem">${buildBadgeSvg(b, unlocked)}</div>
+      <span class="badge-lesson">${b.lesson}</span>
+      <span class="badge-name">${b.name}</span>
+      <span style="font-size:0.75rem; color:var(--on-surface-variant);">${unlocked ? b.desc : `完成${b.lesson}試煉解鎖`}</span>
+    </div>`;
+  }).join(``);
+}
+
+function renderGrammarNotes() {
+  const list = document.getElementById(`stage-grammar-notes`);
+  if (!list) return;
+  const stage = STAGES[appState.currentStage] || STAGES[0];
+  list.innerHTML = stage.grammarNotes.map((note) => `<li>${note}</li>`).join(``);
+}
+
+function renderArena() {
+  const arena = document.getElementById(`challenge-arena`);
+  if (!arena) return;
+
+  const stage = STAGES[appState.currentStage] || STAGES[0];
+  const stepIdx = appState.stageStep[stage.id] || 0;
+  const question = stage.questions[stepIdx] || stage.questions[0];
+  const qKey = getQuestionKey(stage.id, stepIdx);
+  const hintTier = appState.hintTierByKey[qKey] || 0;
+  const isCleared = appState.clearedStages.includes(stage.id);
+
+  // Build Procedure Stepper if Stage 3
+  let procHtml = ``;
+  if (stage.id === 2) {
+    const stepLabels = [`1. 辨識桌椅`, `2. 輕重對比`, `3. 肯定/否定`];
+    procHtml = `<div class="procedure-stepper" aria-label="操作程序步驟">
+      ${stepLabels.map((lbl, idx) => {
+        const cls = idx < stepIdx ? `is-done` : (idx === stepIdx ? `is-current` : ``);
+        return `<div class="proc-step ${cls}">${lbl}</div>`;
+      }).join(``)}
+    </div>`;
+  }
+
+  // Build Hotspots if present (Stage 2 Q3 or Stage 3 Q2)
+  let hotspotsHtml = ``;
+  if (Array.isArray(question.hotspots) && question.hotspots.length > 0) {
+    const btns = question.hotspots.map((hs) => {
+      const isActive = appState.activeHotspot === hs.id;
+      return `<button type="button" class="hotspot-btn ${isActive ? `is-active` : ``}" onclick="inspectHotspot('${hs.id}')">
+        ${hs.label}
+      </button>`;
+    }).join(``);
+    const activeObj = question.hotspots.find((h) => h.id === appState.activeHotspot);
+    const infoBox = activeObj
+      ? `<p class="feedback-grammar" style="margin:0;"><strong>偵測線索：</strong>${activeObj.desc}</p>`
+      : `<p class="question-subnote">提示：點擊上方探索按鈕觀察線索，再進行下方判讀。</p>`;
+    hotspotsHtml = `<div style="display:grid; gap:var(--space-sm);">
+      <div class="interactive-pad">${btns}</div>
+      ${infoBox}
+    </div>`;
+  }
+
+  // Build Interactive Controls: either Desk Builder (Stage 5 Q1) or 4 Option Buttons
+  let interactiveHtml = ``;
+  if (question.isDeskBuilder) {
+    const total = appState.deskRed + appState.deskBlack;
+    interactiveHtml = `<div class="desk-counter-grid" aria-label="書桌書本擺放控制器">
+      <div class="counter-control">
+        <span class="counter-label"><span class="color-dot" style="background:var(--swatch-red);"></span>紅色書本（embanah）</span>
+        <div class="counter-btns">
+          <button type="button" class="step-adj-btn" onclick="adjustDeskBook('red', -1)" aria-label="減少一本紅色書本">－</button>
+          <span class="counter-readout" id="desk-red-val">${appState.deskRed} 本</span>
+          <button type="button" class="step-adj-btn" onclick="adjustDeskBook('red', 1)" aria-label="增加一本紅色書本">＋</button>
+        </div>
+      </div>
+      <div class="counter-control">
+        <span class="counter-label"><span class="color-dot" style="background:var(--swatch-black);"></span>黑色書本（mqalux）</span>
+        <div class="counter-btns">
+          <button type="button" class="step-adj-btn" onclick="adjustDeskBook('black', -1)" aria-label="減少一本黑色書本">－</button>
+          <span class="counter-readout" id="desk-black-val">${appState.deskBlack} 本</span>
+          <button type="button" class="step-adj-btn" onclick="adjustDeskBook('black', 1)" aria-label="增加一本黑色書本">＋</button>
+        </div>
+      </div>
+      <div class="counter-control">
+        <span class="counter-label">書桌總數量（Tru = 3）</span>
+        <div class="counter-btns" style="justify-content:center; min-height:44px;">
+          <span class="counter-readout">合計 ${total} 本</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <button type="button" class="btn-pill btn-primary" onclick="submitDeskBuilder()">確認書桌擺設並作答</button>
+    </div>`;
+  } else {
+    interactiveHtml = `<div class="options-grid" role="group" aria-label="作答選項">
+      ${question.options.map((opt, oIdx) => {
+        let stateCls = ``;
+        if (selectedOptionIndex === oIdx && transientFeedback) {
+          stateCls = transientFeedback.isSuccess ? `is-correct` : `is-wrong`;
+        } else if (selectedOptionIndex === oIdx) {
+          stateCls = `is-selected`;
+        }
+        return `<button type="button"
+          class="option-btn ${stateCls}"
+          onclick="chooseOption(${oIdx})"
+          aria-label="選項 ${oIdx + 1}：${opt.truku}，${opt.zh}">
+          <span class="option-key">${oIdx + 1}</span>
+          <span class="option-main">
+            <span class="option-truku">${opt.truku}</span>
+            <span class="option-zh">${opt.zh}</span>
+          </span>
+        </button>`;
+      }).join(``)}
+    </div>`;
+  }
+
+  // Two-Layer Hints HTML
+  let hintsPanelHtml = ``;
+  if (hintTier >= 1) {
+    hintsPanelHtml += `<div class="hint-box" role="note">
+      <p class="hint-tier-title">第一層提示 ‧ 字根與語境線索</p>
+      <p class="hint-body">${question.hint1}</p>
+    </div>`;
+  }
+  if (hintTier >= 2) {
+    hintsPanelHtml += `<div class="hint-box" role="note">
+      <p class="hint-tier-title">第二層提示 ‧ 詞義對照與句型拆解</p>
+      <p class="hint-body">${question.hint2}</p>
+    </div>`;
+  }
+
+  const nextHintLabel = hintTier === 0
+    ? `需要提示？開啟第一層提示 (H)`
+    : (hintTier === 1 ? `還需要幫忙？開啟第二層提示 (H)` : `已開啟全部兩層提示`);
+
+  // Feedback Banner HTML
+  let feedbackHtml = ``;
+  if (transientFeedback) {
+    const canAdvance = transientFeedback.isSuccess;
+    const isLastStep = stepIdx >= stage.questions.length - 1;
+    const hasNextStage = stage.id < STAGES.length - 1;
+    let nextBtnHtml = ``;
+    if (canAdvance) {
+      if (!isLastStep) {
+        nextBtnHtml = `<button type="button" class="btn-pill btn-emerald" id="next-step-btn" onclick="advanceStep()">前往下一小題 →</button>`;
+      } else if (hasNextStage) {
+        nextBtnHtml = `<button type="button" class="btn-pill btn-emerald" id="next-step-btn" onclick="advanceToNextStage()">解鎖並前往第 ${stage.id + 2} 關 →</button>`;
+      } else {
+        nextBtnHtml = `<button type="button" class="btn-pill btn-emerald" id="next-step-btn" onclick="restartCurrentStage()">重新挑戰本關複習</button>`;
+      }
+    }
+
+    feedbackHtml = `<div class="feedback-banner ${transientFeedback.isSuccess ? `is-success` : `is-error`}" role="status">
+      <p class="feedback-title">${transientFeedback.title}</p>
+      <p class="feedback-detail">${transientFeedback.detail}</p>
+      ${transientFeedback.grammar ? `<div class="feedback-grammar">${transientFeedback.grammar}</div>` : ``}
+      ${nextBtnHtml ? `<div class="action-footer-row">${nextBtnHtml}</div>` : ``}
+    </div>`;
+  }
+
+  arena.innerHTML = `
+    <div class="stage-banner">
+      <div class="stage-banner-meta">
+        <span class="stage-lesson-badge">關卡 ${stage.id + 1} ‧ ${stage.lesson}《${stage.trukuTitle}》</span>
+        <span class="step-counter-pill">第 ${stepIdx + 1} / ${stage.questions.length} 題 ${isCleared ? `‧ 本關已通關` : ``}</span>
+      </div>
+      <h2 class="stage-heading">${stage.title}</h2>
+      <p class="stage-desc">${stage.desc}</p>
+    </div>
+
+    ${procHtml}
+
+    <div class="scene-canvas">
+      <div class="scene-svg-frame">${buildSceneSvg(question)}</div>
+      <div class="dialogue-strip">
+        <p class="dialogue-truku">${question.speaker}</p>
+        <p class="dialogue-zh">${question.speakerZh}</p>
+      </div>
+      ${hotspotsHtml}
+    </div>
+
+    <div class="question-block">
+      <p class="question-prompt">${question.prompt}</p>
+      ${interactiveHtml}
+    </div>
+
+    ${feedbackHtml}
+
+    <div class="hint-toolbar">
+      <button type="button"
+        class="btn-pill btn-secondary"
+        onclick="revealNextHint()"
+        ${hintTier >= 2 ? `disabled` : ``}>
+        ${nextHintLabel}
+      </button>
+      ${isCleared && stepIdx > 0 ? `<button type="button" class="btn-pill btn-secondary" onclick="restartCurrentStage()">從第 1 題重溫本關</button>` : ``}
+    </div>
+    ${hintsPanelHtml}
+  `;
+}
+
+function renderVocabDrawer() {
+  const filterRow = document.getElementById(`vocab-filter-row`);
+  const tbody = document.getElementById(`vocab-table-body`);
+  if (!filterRow || !tbody) return;
+
+  const filters = [
+    { id: `all`, label: `全部 (第6–10課)` },
+    { id: 6, label: `第6課 Huling mu` },
+    { id: 7, label: `第7課 Nii hini ka mtgsa` },
+    { id: 8, label: `第8課 Manu ka nii?` },
+    { id: 9, label: `第9課 Bubu mu` },
+    { id: 10, label: `第10課 Patas embanah` }
+  ];
+
+  filterRow.innerHTML = filters.map((f) => {
+    const active = String(appState.vocabLessonFilter) === String(f.id);
+    return `<button type="button"
+      class="filter-chip ${active ? `is-active` : ``}"
+      onclick="setVocabFilter('${f.id}')"
+      aria-pressed="${active ? `true` : `false`}">
+      ${f.label}
+    </button>`;
+  }).join(``);
+
+  const items = VOCAB_BANK.filter((item) =>
+    appState.vocabLessonFilter === `all` || String(item.lesson) === String(appState.vocabLessonFilter)
+  );
+
+  tbody.innerHTML = items.map((item) => `<tr>
+    <td>第 ${item.lesson} 課</td>
+    <td class="vocab-word-cell">${item.word}</td>
+    <td><strong>${item.zh}</strong></td>
+    <td>${item.note}</td>
+  </tr>`).join(``);
+}
+
+// ---------------------------------------------------------------------------
+// 6. Hoisted Interaction Handlers (No arrow functions for onclick handlers)
+// ---------------------------------------------------------------------------
+
+function selectStage(stageIdx) {
+  if (stageIdx < 0 || stageIdx >= STAGES.length) return;
+  if (stageIdx > appState.highestUnlocked) return;
+  appState.currentStage = stageIdx;
+  appState.activeHotspot = ``;
+  transientFeedback = null;
+  selectedOptionIndex = null;
+  playTone(`click`);
+  persistState();
+  renderAll();
+}
+
+function inspectHotspot(hotspotId) {
+  appState.activeHotspot = hotspotId;
+  appState.inspectedHotspots[hotspotId] = true;
+  playTone(`click`);
+  persistState();
+  renderArena();
+}
+
+function chooseOption(optionIdx) {
+  const stage = STAGES[appState.currentStage];
+  if (!stage) return;
+  const stepIdx = appState.stageStep[stage.id] || 0;
+  const question = stage.questions[stepIdx];
+  if (!question || !question.options || !question.options[optionIdx]) return;
+
+  const opt = question.options[optionIdx];
+  selectedOptionIndex = optionIdx;
+
+  if (opt.correct) {
+    handleQuestionCorrect(stage, stepIdx, question);
+  } else {
+    playTone(`error`);
+    transientFeedback = {
+      isSuccess: false,
+      title: `差一點點，再試一次！（Aji kiya）`,
+      detail: opt.wrongReason || `這個選項與題目情境不太符合，試著看看提示或調整選擇。`,
+      grammar: ``
+    };
+    renderArena();
+  }
+}
+
+function adjustDeskBook(color, delta) {
+  if (color === `red`) {
+    appState.deskRed = Math.max(0, Math.min(5, appState.deskRed + delta));
+  } else if (color === `black`) {
+    appState.deskBlack = Math.max(0, Math.min(5, appState.deskBlack + delta));
+  }
+  transientFeedback = null;
+  playTone(`click`);
+  persistState();
+  renderArena();
+}
+
+function submitDeskBuilder() {
+  const stage = STAGES[appState.currentStage];
+  if (!stage) return;
+  const stepIdx = appState.stageStep[stage.id] || 0;
+  const question = stage.questions[stepIdx];
+  if (!question || !question.isDeskBuilder) return;
+
+  const redOk = appState.deskRed === question.targetRed;
+  const blackOk = appState.deskBlack === question.targetBlack;
+
+  if (redOk && blackOk) {
+    handleQuestionCorrect(stage, stepIdx, question);
+  } else {
+    playTone(`error`);
+    const total = appState.deskRed + appState.deskBlack;
+    let detail = `目前桌面共有 ${total} 本書（紅書 ${appState.deskRed} 本、黑書 ${appState.deskBlack} 本）。`;
+    if (appState.deskRed !== question.targetRed) {
+      detail += ` 課文說「Embanah ka kingal（紅色一本）」，紅書數量再調整一下！`;
+    }
+    if (appState.deskBlack !== question.targetBlack) {
+      detail += ` 課文說「mqalux ka dha（黑色兩本）」，黑書數量再調整一下！`;
+    }
+    transientFeedback = {
+      isSuccess: false,
+      title: `書本數量與課文不符，再調整試試！`,
+      detail: detail,
+      grammar: ``
+    };
+    renderArena();
+  }
+}
+
+function handleQuestionCorrect(stage, stepIdx, question) {
+  const isLastStep = stepIdx >= stage.questions.length - 1;
+  appState.correctCount += 1;
+
+  let badgeEarnedText = ``;
+  if (isLastStep) {
+    if (!appState.clearedStages.includes(stage.id)) {
+      appState.clearedStages.push(stage.id);
+    }
+    const badge = BADGES[stage.id];
+    if (badge && !appState.earnedBadges.includes(badge.id)) {
+      appState.earnedBadges.push(badge.id);
+      badgeEarnedText = ` 並解鎖新徽章【${badge.name}】！`;
+    }
+    if (stage.id + 1 > appState.highestUnlocked && stage.id + 1 < STAGES.length) {
+      appState.highestUnlocked = stage.id + 1;
+    }
+    playTone(`badge`);
+  } else {
+    playTone(`success`);
+  }
+
+  transientFeedback = {
+    isSuccess: true,
+    title: isLastStep
+      ? `Embiyax balay！完成「${stage.lesson}」全部試煉${badgeEarnedText}`
+      : `Kiya o！答對了！`,
+    detail: question.explanation,
+    grammar: isLastStep && stage.id < STAGES.length - 1
+      ? `地圖已解鎖第 ${stage.id + 2} 關，點擊下方按鈕繼續前進！`
+      : ``
+  };
+
+  persistState();
+  renderMetrics();
+  renderMap();
+  renderBadges();
+  renderHeaderControls();
+  renderArena();
+
+  const nextBtn = document.getElementById(`next-step-btn`);
+  if (nextBtn) nextBtn.focus();
+}
+
+function advanceStep() {
+  const stage = STAGES[appState.currentStage];
+  if (!stage) return;
+  const currentStep = appState.stageStep[stage.id] || 0;
+  if (currentStep < stage.questions.length - 1) {
+    appState.stageStep[stage.id] = currentStep + 1;
+    appState.activeHotspot = ``;
+    transientFeedback = null;
+    selectedOptionIndex = null;
+    persistState();
+    renderAll();
+  }
+}
+
+function advanceToNextStage() {
+  if (appState.currentStage < STAGES.length - 1) {
+    appState.currentStage += 1;
+    appState.activeHotspot = ``;
+    transientFeedback = null;
+    selectedOptionIndex = null;
+    persistState();
+    renderAll();
+  }
+}
+
+function restartCurrentStage() {
+  const stage = STAGES[appState.currentStage];
+  if (!stage) return;
+  appState.stageStep[stage.id] = 0;
+  appState.activeHotspot = ``;
+  transientFeedback = null;
+  selectedOptionIndex = null;
+  if (stage.id === 4) {
+    appState.deskRed = 0;
+    appState.deskBlack = 0;
+  }
+  persistState();
+  renderAll();
+}
+
+function revealNextHint() {
+  const stage = STAGES[appState.currentStage];
+  if (!stage) return;
+  const stepIdx = appState.stageStep[stage.id] || 0;
+  const key = getQuestionKey(stage.id, stepIdx);
+  const currentTier = appState.hintTierByKey[key] || 0;
+  if (currentTier < 2) {
+    appState.hintTierByKey[key] = currentTier + 1;
+    appState.hintsUsedCount += 1;
+    playTone(`click`);
+    persistState();
+    renderMetrics();
+    renderArena();
+  }
+}
+
+function toggleSound() {
+  appState.soundEnabled = !appState.soundEnabled;
+  if (appState.soundEnabled) playTone(`click`);
+  persistState();
+  renderHeaderControls();
+}
+
+function toggleVocabDrawer() {
+  appState.vocabOpen = !appState.vocabOpen;
+  playTone(`click`);
+  persistState();
+  renderHeaderControls();
+}
+
+function setVocabFilter(filterVal) {
+  appState.vocabLessonFilter = filterVal;
+  playTone(`click`);
+  persistState();
+  renderVocabDrawer();
+}
+
+function requestReset() {
+  const panel = document.getElementById(`reset-confirm-panel`);
+  if (panel) {
+    panel.hidden = false;
+    const cancelBtn = panel.querySelector(`button`);
+    if (cancelBtn) cancelBtn.focus();
+  }
+}
+
+function cancelReset() {
+  const panel = document.getElementById(`reset-confirm-panel`);
+  if (panel) panel.hidden = true;
+  const trigger = document.getElementById(`reset-trigger-btn`);
+  if (trigger) trigger.focus();
+}
+
+async function confirmReset() {
+  appState = cloneState(DEFAULT_STATE);
+  transientFeedback = null;
+  selectedOptionIndex = null;
+  const panel = document.getElementById(`reset-confirm-panel`);
+  if (panel) panel.hidden = true;
+  await persistState();
+  renderAll();
+}
+
+// Keyboard accessibility shortcuts (1-4 for options, H for hint)
+document.addEventListener(`keydown`, function (evt) {
+  if (evt.altKey || evt.ctrlKey || evt.metaKey) return;
+  const activeTag = document.activeElement ? document.activeElement.tagName : ``;
+  if (activeTag === `INPUT` || activeTag === `TEXTAREA` || activeTag === `SELECT`) return;
+
+  if (evt.key === `1` || evt.key === `2` || evt.key === `3` || evt.key === `4`) {
+    const idx = Number(evt.key) - 1;
+    const stage = STAGES[appState.currentStage];
+    const stepIdx = stage ? (appState.stageStep[stage.id] || 0) : 0;
+    const question = stage ? stage.questions[stepIdx] : null;
+    if (question && question.options && question.options[idx]) {
+      evt.preventDefault();
+      chooseOption(idx);
+    }
+  } else if (evt.key === `h` || evt.key === `H`) {
+    evt.preventDefault();
+    revealNextHint();
+  } else if ((evt.key === `ArrowRight` || evt.key === `ArrowLeft`) && document.activeElement && document.activeElement.classList.contains(`stage-node-btn`)) {
+    const mapBtns = Array.from(document.querySelectorAll(`#stage-map-grid .stage-node-btn:not(:disabled)`));
+    const currentPos = mapBtns.indexOf(document.activeElement);
+    if (currentPos !== -1 && mapBtns.length > 0) {
+      evt.preventDefault();
+      const delta = evt.key === `ArrowRight` ? 1 : -1;
+      const nextBtn = mapBtns[(currentPos + delta + mapBtns.length) % mapBtns.length];
+      if (nextBtn) nextBtn.focus();
+    }
+  }
+});
+
+// ---------------------------------------------------------------------------
+// 7. Initialization
+// ---------------------------------------------------------------------------
+
+(async function initApp() {
+  await loadSavedState();
+  renderAll();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+})();
+</script>
+</body>
+</html>
